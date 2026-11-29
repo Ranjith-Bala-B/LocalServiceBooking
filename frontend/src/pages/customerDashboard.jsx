@@ -1,8 +1,13 @@
-
 import { useNavigate } from "react-router-dom";
+import API from "../components/api";
 
 function CustomerDashboard() {
     const navigate = useNavigate();
+
+    const checkendpoint=async()=>{
+        const response=await API.get("/api/get");
+        console.log(response.data);
+    }
 
     return (
         <div className="min-h-screen bg-gray-100 p-5">
@@ -65,6 +70,7 @@ function CustomerDashboard() {
                     <p className="text-green-700">Confirmed</p>
                 </div>
             </div>
+            <button onClick={checkendpoint}>Backend Button</button>
         </div>
     );
 }

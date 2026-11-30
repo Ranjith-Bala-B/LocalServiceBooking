@@ -22,7 +22,7 @@ function CustomerDashboard() {
                 <button onClick={() => navigate("/customerProfile")} className="rounded bg-white px-4 py-2">My Profile</button>
             </div>
 
-            <h2 className="mt-8 text-2xl font-semibold">Customer Dashboard</h2>
+            <h2 className="mt-8 text-2xl font-semibold">Customer Dashboard.</h2>
             <p className="mt-2 text-gray-500">Welcome to NearPro</p>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-3">

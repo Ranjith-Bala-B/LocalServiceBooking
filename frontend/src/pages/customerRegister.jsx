@@ -13,6 +13,7 @@ function CustomerRegister() {
 
     const onSubmit = async (data)=>{
         try{
+            //const response = await axios.post("http://localhost:5001/api/users/customerRegister", + import axios
             const response = await API.post("/api/users/customerRegister",
                 data
             )
@@ -23,7 +24,7 @@ function CustomerRegister() {
                 console.log(response.data)
             }
         }catch(error){
-            console.log(error.response.data)
+            console.log(error.response?.data || error.message);
         }
     }
 

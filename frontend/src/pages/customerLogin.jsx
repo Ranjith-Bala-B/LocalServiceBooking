@@ -31,7 +31,7 @@ function CustomerLogin() {
                 <div className="mb-8 text-center">
                     <h1 className="text-3xl font-bold text-blue-700">NearPro</h1>
                     <h2 className="mt-3 text-xl font-semibold text-gray-800">Customer Login</h2>
-                    <p className="mt-2 text-sm text-gray-500">Login to find trusted local professionals</p>
+                    <p className="mt-2 text-sm text-gray-500">Login to find trusted local professionals!</p>
                 </div>
 
                 <form onSubmit={print} className="space-y-5">

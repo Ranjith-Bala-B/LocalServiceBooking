@@ -17,11 +17,12 @@ function CustomerLogin() {
             const response = await API.post("/api/users/customerLogin", logindata);
 
             if (response.data.success === true) {
+                localStorage.setItem("token",response.data.token)
                 alert("Login success");
                 navigate("/customerDashboard", { state: response.data.user });
             }
         } catch (error) {
-            setError(error.response?.data?.message || "Login failed");
+            setError(error.response.data.message);
         }
     };
 

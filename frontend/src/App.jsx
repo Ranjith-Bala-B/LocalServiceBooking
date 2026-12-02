@@ -9,6 +9,9 @@ import CustomerReviews from "./pages/customerReviews";
 import FindProfessionals from "./pages/findProfessionals";
 import MyBookings from "./pages/myBookings";
 import MyRequests from "./pages/myRequests";
+import Adminlayout from './pages/admin/adminlayout';
+import AdminDashboard from './pages/admin/dashboard';
+import UserDetails from './pages/admin/userDetails';
 
 
 function App() {
@@ -17,7 +20,6 @@ function App() {
             <Routes>
                 <Route path="/" element={<CustomerLogin />} />
                 <Route path="/customerRegister" element={<CustomerRegister />} />
-
                 <Route path="/customerDashboard" element={<CustomerDashboard />} />
                 <Route path="/customerProfile" element={<CustomerProfile />} />
                 <Route path="/customerReviews" element={<CustomerReviews />} />
@@ -25,7 +27,10 @@ function App() {
                 <Route path="/myBookings" element={<MyBookings />} />
                 <Route path="/myRequests" element={<MyRequests />} />
 
-
+                <Route path="/admin" element={<Adminlayout />} >
+                    <Route path="dashboard" element={<AdminDashboard />} />
+                    <Route path="userDetails" element={<UserDetails />} />
+                </Route>
             </Routes>
         </BrowserRouter>
     );

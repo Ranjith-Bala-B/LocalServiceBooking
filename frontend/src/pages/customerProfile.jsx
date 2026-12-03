@@ -1,54 +1,59 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import API from "../components/api";
 
-function CustomerProfile() {
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [phone, setPhone] = useState("");
-
-    const updateProfile = (e) => {
-        e.preventDefault();
-        console.log(name, email, phone);
-        alert("Profile updated successfully");
-    };
+function Profile() {
+    const [userdata,setUserdata]=useState({});
+    useEffect(()=>{
+        const getdata=async()=>{
+            try{
+                const token=localStorage.getItem("token")
+                const response=await API.get("/api/users/getUserById",{
+                    headers:{
+                        Authorization:`Bearer ${token}`
+                    }
+                })
+                if(response.data.success===true){
+                    setUserdata(response.data.data)
+                }
+            }catch(error){
+                console.log(error.message)
+            }
+        }
+        getdata()
+    },[])
 
     return (
-        <div className="min-h-screen bg-gray-50 p-5 md:p-8">
-            <div className="mx-auto max-w-3xl">
-                <div className="mb-8">
-                    <h1 className="text-3xl font-bold text-gray-800">My Profile</h1>
-                    <p className="mt-2 text-gray-500">Manage your personal information</p>
+        <div className="min-h-screen bg-slate-50 flex justify-center items-center px-4">
+            <div className="bg-white border border-slate-200 w-full max-w-md p-8 shadow-sm">
+                <div className="text-center mb-8">
+                    <h1 className="text-2xl font-bold text-blue-900">My Profile</h1>
+                    <p className="text-sm text-slate-500 mt-2">Manage your personal information</p>
                 </div>
 
-                <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:p-8">
-                    <div className="mb-6 border-b border-gray-200 pb-5">
-                        <h2 className="text-xl font-semibold text-gray-800">Personal Details</h2>
-                        <p className="mt-1 text-sm text-gray-500">Update your account information</p>
+                <div className="space-y-6">
+                    <div className="border-b border-slate-100 pb-4">
+                        <label className="text-sm font-medium text-slate-500">Name</label>
+                        <p className="text-base font-semibold text-slate-800 mt-1">{userdata.name}</p>
                     </div>
 
-                    <form onSubmit={updateProfile} className="space-y-5">
-                        <div>
-                            <label className="mb-2 block text-sm font-medium text-gray-700">Full Name</label>
-                            <input className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-800 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" placeholder="Enter your name" value={name} onChange={(e) => setName(e.target.value)} required />
-                        </div>
+                    <div className="border-b border-slate-100 pb-4">
+                        <label className="text-sm font-medium text-slate-500">Email</label>
+                        <p className="text-base font-semibold text-slate-800 mt-1">{userdata.email}</p>
+                    </div>
 
-                        <div>
-                            <label className="mb-2 block text-sm font-medium text-gray-700">Email Address</label>
-                            <input className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-800 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" type="email" placeholder="Enter your email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-                        </div>
+                    <div className="border-b border-slate-100 pb-4">
+                        <label className="text-sm font-medium text-slate-500">Age</label>
+                        <p className="text-base font-semibold text-slate-800 mt-1">{userdata.age}</p>
+                    </div>
 
-                        <div>
-                            <label className="mb-2 block text-sm font-medium text-gray-700">Phone Number</label>
-                            <input className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-800 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" type="tel" placeholder="Enter your phone number" value={phone} onChange={(e) => setPhone(e.target.value)} required />
-                        </div>
-
-                        <div className="flex justify-end border-t border-gray-200 pt-5">
-                            <button className="rounded-xl bg-blue-700 px-6 py-3 font-semibold text-white transition hover:bg-blue-800" type="submit">Update Profile</button>
-                        </div>
-                    </form>
+                    <div>
+                        <label className="text-sm font-medium text-slate-500">User ID</label>
+                        <p className="text-sm text-slate-600 mt-1 break-all">{userdata._id}</p>
+                    </div>
                 </div>
             </div>
         </div>
-    );
+    )
 }
 
-export default CustomerProfile;
+export default Profile;

@@ -12,6 +12,7 @@ import MyRequests from "./pages/myRequests";
 import Adminlayout from './pages/admin/adminlayout';
 import AdminDashboard from './pages/admin/dashboard';
 import UserDetails from './pages/admin/userDetails';
+import Profile from './pages/customerProfile';
 
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
                 <Route path="/findProfessionals" element={<FindProfessionals />} />
                 <Route path="/myBookings" element={<MyBookings />} />
                 <Route path="/myRequests" element={<MyRequests />} />
+                <Route path="/customerProfile" element={<Profile />} />
 
                 <Route path="/admin" element={<Adminlayout />} >
                     <Route path="dashboard" element={<AdminDashboard />} />

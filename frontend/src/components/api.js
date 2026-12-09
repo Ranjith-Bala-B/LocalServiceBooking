@@ -1,5 +1,5 @@
 import axios from "axios"
 const API=axios.create({
-    baseURL: "http://localhost:5001"
+    baseURL: "https://nearpro-backend.vercel.app"
 })
 export default API

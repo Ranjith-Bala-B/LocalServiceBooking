@@ -12,7 +12,7 @@ function CustomerDashboard() {
     return (
         <div className="min-h-screen bg-gray-100 p-5">
             <h1 className="text-2xl font-bold text-blue-700">NearPro</h1>
-            <p className="text-gray-500">Local Services</p>
+            <p className="text-gray-500">Local Services </p>
 
             <div className="mt-5 flex flex-wrap gap-3">
                 <button className="rounded bg-blue-700 px-4 py-2 text-white">Dashboard</button>
